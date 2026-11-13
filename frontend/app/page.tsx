@@ -1,17 +1,30 @@
-import Image from "next/image";
+import Link from 'next/link';
 
 export default function Home() {
-  return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-white ">
-      <div className="h-64 w-64 border-2 border-black rounded-2xl flex flex-col justify-center items-end">
-        <input className="border-black"></input>
-
-        <button className="bg-amber-500 px-8 py-2  rounded-2xl border-2 border-amber-600 m-2
-        hover:bg-amber-400">CLICK</button>
-
-      </div>
-
-    </div>
-
-  );
+    return (
+        <main className="flex min-h-screen flex-col items-center justify-between bg-white p-6">
+            <div /> {/* пустой блок, чтобы центр не прилип к верху */}
+            <div className="flex flex-col items-center">
+                <h1 className="text-[22vw] leading-none font-black">
+                    {'WOOP'.split('').map((letter, i) => (
+                        <span
+                            key={i}
+                            className="inline-block transition duration-600 ease-out hover:text-white"
+                        >
+                            {letter}
+                        </span>
+                    ))}
+                </h1>
+                <p className="text-sm tracking-widest uppercase">
+                    ЕДА ТВОЕГО ГОРОДА.
+                </p>
+            </div>
+            <Link
+                href="/auth"
+                className="mb-10 rounded-full p-4 font-bold transition duration-800 ease-in-out select-none hover:rounded-full hover:bg-black hover:p-4 hover:px-12 hover:text-white"
+            >
+                Начать
+            </Link>
+        </main>
+    );
 }
