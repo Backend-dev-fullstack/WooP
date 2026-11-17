@@ -53,7 +53,7 @@ export default function Home() {
                     newUser,
                     { withCredentials: true }
                 );
-                
+
                 const {
                     tokens: { access_token },
                 } = request.data;
@@ -115,7 +115,7 @@ export default function Home() {
 
                     {/* Кнопка */}
                     <button
-                        type="submit"
+                        type="button"
                         className="w-full rounded-lg bg-black py-3 font-black text-white uppercase transition duration-300 ease-out hover:bg-[#F5B942] hover:text-black"
                     >
                         {isLogin ? 'Войти' : 'Зарегистрироваться'}
@@ -125,6 +125,7 @@ export default function Home() {
                         {isLogin ? 'Нет аккаунта?' : 'Уже есть аккаунт!'}{' '}
                         <button
                             type="button"
+
                             onClick={() => setIsLogin(!isLogin)}
                             className="font-bold text-black underline"
                         >

@@ -11,7 +11,7 @@ export const setTokenToUI = (fn: (t: string | null) => void) => {
 };
 
 export const instance = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000',
+    baseURL: process.env.NEXT_PUBLIC_API_URL2 || 'http://localhost:8000',
     withCredentials: true,
 });
 

@@ -15,4 +15,4 @@ class User(Base):
     )
     hash_password: Mapped[str] = mapped_column(String(225), nullable=False)
 
-    restaurant: Mapped[List["Restaurant"]] = relationship(back_populates="owner")
+    restaurants: Mapped[List["Restaurant"]] = relationship(back_populates="owner")
