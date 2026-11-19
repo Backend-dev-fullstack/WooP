@@ -1,5 +1,5 @@
 from typing import Annotated
-from uuid import uuid
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
@@ -9,7 +9,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_session
 from app.restaurant.model.restaurant_model import Restaurant
 from app.restaurant.services.slug import make_slug
-from app.restaurant.shemas.restaurant_shema import RestaurantCreate, RestaurantResponse
+from app.restaurant.shemas.restaurant_shema import (
+    RestaurantCreate,
+    RestaurantResponse,
+    UpdateRestuarant,
+)
 from app.user.depends.depends import get_current_user
 from app.user.models.user_model import User
 
@@ -36,7 +40,7 @@ async def create_restaurant(
     if restaurant is not None:
         raise HTTPException(status_code=409, detail="Restuarant is exsist")
     slug_ = make_slug(data.name)
-    alt_slug = f"{slug_}-{str(uuid.uuid4())}"
+    alt_slug = f"{slug_}-{(uuid4())}"
 
     for i in range(2):
         current_slug = slug_ if i == 0 else alt_slug
@@ -70,3 +74,77 @@ async def create_restaurant(
 
         return new_restuarant
     raise HTTPException(status_code=409, detail="Не удалось подобрать уникальный slug")
+
+
+@restaurant.get("/me/restaurants", response_model=list[RestaurantResponse])
+async def all_restuarants(
+    user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[AsyncSession, Depends(get_session)],
+):
+
+    result = await db.execute(select(Restaurant).where(Restaurant.owner_id == user.id))
+    restaurants = result.scalars().all()
+
+    return restaurants
+
+
+@restaurant.get("/me/restaurants/{restaurant_id}", response_model=RestaurantResponse)
+async def get_restaurant(
+    user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[AsyncSession, Depends(get_session)],
+    restaurant_id: int,
+):
+    result = await db.execute(
+        select(Restaurant).where(
+            Restaurant.id == restaurant_id, Restaurant.owner_id == user.id
+        )
+    )
+    restaurant = result.scalar_one_or_none()
+
+    if restaurant is None:
+        raise HTTPException(status_code=404, detail="Ресторан не найден!")
+
+    return restaurant
+
+
+@restaurant.patch("/me/restuarants/{restaurant_id}", response_model=RestaurantResponse)
+async def update_resuarant(
+    user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[AsyncSession, Depends(get_session)],
+    restaurant_id: int,
+    data: UpdateRestuarant,
+):
+    update_data = data.model_dump(exclude_unset=True)
+    restaurant = await get_restaurant(user=user, db=db, restaurant_id=restaurant_id)
+
+    for field, value in update_data.items():
+        setattr(restaurant, field, value)
+
+    await db.commit()
+    await db.refresh(restaurant)
+    return restaurant
+
+
+@restaurant.get("/restaurants", response_model=list[RestaurantResponse])
+async def get_all_public_restaurants(db: Annotated[AsyncSession, Depends(get_session)]):
+    result = await db.execute(select(Restaurant).where(Restaurant.is_visible.is_(True)))
+    restaurants = result.scalars().all()
+
+    return restaurants
+
+
+@restaurant.get("/restaurants/{slug}", response_model=RestaurantResponse)
+async def get_public_restaurant(
+    db: Annotated[AsyncSession, Depends(get_session)], slug: str
+):
+
+    result = await db.execute(
+        select(Restaurant).where(
+            Restaurant.is_visible.is_(True), Restaurant.slug == slug
+        )
+    )
+    restaurant = result.scalar_one_or_none()
+
+    if restaurant is None:
+        raise HTTPException(status_code=404, detail="Ресторан не найден!")
+    return restaurant

@@ -27,6 +27,15 @@ class RestaurantCreate(BaseModel):
     phone_number: str | None = None
 
 
+class UpdateRestuarant(BaseModel):
+    name: (
+        Annotated[str, BeforeValidator(clean_name), Field(min_length=3, max_length=100)]
+        | None
+    ) = None
+    description: str | None = None
+    phone_number: str | None = None
+
+
 class RestaurantResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
