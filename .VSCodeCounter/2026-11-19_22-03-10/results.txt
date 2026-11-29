@@ -1,0 +1,127 @@
+Date : 2026-11-19 22:03:10
+Directory : /Users/andrey/FOOD_CASE
+Total : 59 files,  8361 codes, 156 comments, 387 blanks, all 8904 lines
+
+Languages
++--------------------+------------+------------+------------+------------+------------+
+| language           | files      | code       | comment    | blank      | total      |
++--------------------+------------+------------+------------+------------+------------+
+| JSON               |          3 |      7,033 |          0 |          2 |      7,035 |
+| Python             |         36 |        758 |        150 |        293 |      1,201 |
+| TypeScript JSX     |          5 |        261 |          1 |         27 |        289 |
+| Ini                |          1 |        123 |          0 |         27 |        150 |
+| TypeScript         |          3 |         72 |          1 |         11 |         84 |
+| pip requirements   |          1 |         34 |          0 |          1 |         35 |
+| JSON with Comments |          1 |         34 |          0 |          1 |         35 |
+| Markdown           |          2 |         26 |          2 |         19 |         47 |
+| JavaScript         |          1 |         14 |          2 |          3 |         19 |
+| XML                |          5 |          5 |          0 |          0 |          5 |
+| PostCSS            |          1 |          1 |          0 |          3 |          4 |
++--------------------+------------+------------+------------+------------+------------+
+
+Directories
++-----------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                | files      | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                   |         59 |      8,361 |        156 |        387 |      8,904 |
+| backend                                                                                             |         38 |        915 |        150 |        321 |      1,386 |
+| backend (Files)                                                                                     |          4 |        196 |          0 |         49 |        245 |
+| backend/alembic                                                                                     |          9 |        192 |        146 |         88 |        426 |
+| backend/alembic (Files)                                                                             |          1 |         43 |         28 |         22 |         93 |
+| backend/alembic/versions                                                                            |          8 |        149 |        118 |         66 |        333 |
+| backend/app                                                                                         |         24 |        503 |          4 |        168 |        675 |
+| backend/app (Files)                                                                                 |          3 |         13 |          0 |          6 |         19 |
+| backend/app/dish                                                                                    |          3 |         46 |          0 |         14 |         60 |
+| backend/app/dish (Files)                                                                            |          1 |          0 |          0 |          1 |          1 |
+| backend/app/dish/model                                                                              |          2 |         46 |          0 |         13 |         59 |
+| backend/app/restaurant                                                                              |          7 |        198 |          0 |         51 |        249 |
+| backend/app/restaurant (Files)                                                                      |          1 |          0 |          0 |          1 |          1 |
+| backend/app/restaurant/model                                                                        |          1 |         34 |          0 |          5 |         39 |
+| backend/app/restaurant/router                                                                       |          2 |        122 |          0 |         30 |        152 |
+| backend/app/restaurant/services                                                                     |          2 |          4 |          0 |          4 |          8 |
+| backend/app/restaurant/shemas                                                                       |          1 |         38 |          0 |         11 |         49 |
+| backend/app/security                                                                                |          3 |         71 |          2 |         39 |        112 |
+| backend/app/user                                                                                    |          8 |        175 |          2 |         58 |        235 |
+| backend/app/user (Files)                                                                            |          1 |          0 |          0 |          1 |          1 |
+| backend/app/user/depends                                                                            |          2 |         30 |          0 |         10 |         40 |
+| backend/app/user/models                                                                             |          1 |         13 |          1 |          5 |         19 |
+| backend/app/user/router                                                                             |          2 |        111 |          1 |         30 |        142 |
+| backend/app/user/shemas                                                                             |          2 |         21 |          0 |         12 |         33 |
+| backend/services                                                                                    |          1 |         24 |          0 |         16 |         40 |
+| frontend                                                                                            |         21 |      7,446 |          6 |         66 |      7,518 |
+| frontend (Files)                                                                                    |          8 |      7,125 |          5 |         28 |      7,158 |
+| frontend/api                                                                                        |          1 |         43 |          0 |          7 |         50 |
+| frontend/app                                                                                        |          5 |        239 |          1 |         24 |        264 |
+| frontend/app (Files)                                                                                |          3 |         58 |          0 |          9 |         67 |
+| frontend/app/auth                                                                                   |          1 |        129 |          1 |         10 |        140 |
+| frontend/app/me                                                                                     |          1 |         52 |          0 |          5 |         57 |
+| frontend/context                                                                                    |          1 |         23 |          0 |          6 |         29 |
+| frontend/lib                                                                                        |          1 |         11 |          0 |          1 |         12 |
+| frontend/public                                                                                     |          5 |          5 |          0 |          0 |          5 |
++-----------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-----------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| filename                                                                                            | language           | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| /Users/andrey/FOOD_CASE/backend/alembic.ini                                                         | Ini                |        123 |          0 |         27 |        150 |
+| /Users/andrey/FOOD_CASE/backend/alembic/env.py                                                      | Python             |         43 |         28 |         22 |         93 |
+| /Users/andrey/FOOD_CASE/backend/alembic/versions/27cae16df4b4_remove_column_name.py                 | Python             |         13 |         14 |          8 |         35 |
+| /Users/andrey/FOOD_CASE/backend/alembic/versions/2e2b1fd6370f_add_column_to_restuarant_name_slug.py | Python             |         32 |         17 |         10 |         59 |
+| /Users/andrey/FOOD_CASE/backend/alembic/versions/30434af760f1_restaurant_add_lat_lon_is_visible.py  | Python             |         27 |         14 |          8 |         49 |
+| /Users/andrey/FOOD_CASE/backend/alembic/versions/3e1cf50ed807_add_auth_column.py                    | Python             |         15 |         14 |          8 |         37 |
+| /Users/andrey/FOOD_CASE/backend/alembic/versions/5833448d9b33_add_user_table.py                     | Python             |         15 |         14 |          8 |         37 |
+| /Users/andrey/FOOD_CASE/backend/alembic/versions/84da28966cc6_update_restaurant.py                  | Python             |         17 |         14 |          8 |         39 |
+| /Users/andrey/FOOD_CASE/backend/alembic/versions/98a875eb3fbb_add_rest_table.py                     | Python             |         11 |         17 |          8 |         36 |
+| /Users/andrey/FOOD_CASE/backend/alembic/versions/dee19132a0fc_add_rest_table.py                     | Python             |         19 |         14 |          8 |         41 |
+| /Users/andrey/FOOD_CASE/backend/app/__init__.py                                                     | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/database.py                                                     | Python             |         10 |          0 |          5 |         15 |
+| /Users/andrey/FOOD_CASE/backend/app/dish/__init__.py                                                | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/dish/model/__init__.py                                          | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/dish/model/dish.py                                              | Python             |         46 |          0 |         12 |         58 |
+| /Users/andrey/FOOD_CASE/backend/app/models.py                                                       | Python             |          3 |          0 |          0 |          3 |
+| /Users/andrey/FOOD_CASE/backend/app/restaurant/__init__.py                                          | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/restaurant/model/restaurant_model.py                            | Python             |         34 |          0 |          5 |         39 |
+| /Users/andrey/FOOD_CASE/backend/app/restaurant/router/__init__.py                                   | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/restaurant/router/restaurant_router.py                          | Python             |        122 |          0 |         29 |        151 |
+| /Users/andrey/FOOD_CASE/backend/app/restaurant/services/__init__.py                                 | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/restaurant/services/slug.py                                     | Python             |          4 |          0 |          3 |          7 |
+| /Users/andrey/FOOD_CASE/backend/app/restaurant/shemas/restaurant_shema.py                           | Python             |         38 |          0 |         11 |         49 |
+| /Users/andrey/FOOD_CASE/backend/app/security/__init__.py                                            | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/security/jwt_services.py                                        | Python             |         65 |          2 |         32 |         99 |
+| /Users/andrey/FOOD_CASE/backend/app/security/password_services.py                                   | Python             |          6 |          0 |          6 |         12 |
+| /Users/andrey/FOOD_CASE/backend/app/user/__init__.py                                                | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/user/depends/__init__.py                                        | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/user/depends/depends.py                                         | Python             |         30 |          0 |          9 |         39 |
+| /Users/andrey/FOOD_CASE/backend/app/user/models/user_model.py                                       | Python             |         13 |          1 |          5 |         19 |
+| /Users/andrey/FOOD_CASE/backend/app/user/router/__init__.py                                         | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/user/router/user_router.py                                      | Python             |        111 |          1 |         29 |        141 |
+| /Users/andrey/FOOD_CASE/backend/app/user/shemas/__init__.py                                         | Python             |          0 |          0 |          1 |          1 |
+| /Users/andrey/FOOD_CASE/backend/app/user/shemas/user_shema.py                                       | Python             |         21 |          0 |         11 |         32 |
+| /Users/andrey/FOOD_CASE/backend/config.py                                                           | Python             |          7 |          0 |          6 |         13 |
+| /Users/andrey/FOOD_CASE/backend/main.py                                                             | Python             |         32 |          0 |         15 |         47 |
+| /Users/andrey/FOOD_CASE/backend/requirements.txt                                                    | pip requirements   |         34 |          0 |          1 |         35 |
+| /Users/andrey/FOOD_CASE/backend/services/base_crud.py                                               | Python             |         24 |          0 |         16 |         40 |
+| /Users/andrey/FOOD_CASE/frontend/.prettierrc.json                                                   | JSON               |          7 |          0 |          0 |          7 |
+| /Users/andrey/FOOD_CASE/frontend/AGENTS.md                                                          | Markdown           |          3 |          2 |          5 |         10 |
+| /Users/andrey/FOOD_CASE/frontend/README.md                                                          | Markdown           |         23 |          0 |         14 |         37 |
+| /Users/andrey/FOOD_CASE/frontend/api/axios.ts                                                       | TypeScript         |         43 |          0 |          7 |         50 |
+| /Users/andrey/FOOD_CASE/frontend/app/auth/page.tsx                                                  | TypeScript JSX     |        129 |          1 |         10 |        140 |
+| /Users/andrey/FOOD_CASE/frontend/app/globals.css                                                    | PostCSS            |          1 |          0 |          3 |          4 |
+| /Users/andrey/FOOD_CASE/frontend/app/layout.tsx                                                     | TypeScript JSX     |         28 |          0 |          4 |         32 |
+| /Users/andrey/FOOD_CASE/frontend/app/me/page.tsx                                                    | TypeScript JSX     |         52 |          0 |          5 |         57 |
+| /Users/andrey/FOOD_CASE/frontend/app/page.tsx                                                       | TypeScript JSX     |         29 |          0 |          2 |         31 |
+| /Users/andrey/FOOD_CASE/frontend/context/AuthContex.tsx                                             | TypeScript JSX     |         23 |          0 |          6 |         29 |
+| /Users/andrey/FOOD_CASE/frontend/eslint.config.mjs                                                  | JavaScript         |         14 |          2 |          3 |         19 |
+| /Users/andrey/FOOD_CASE/frontend/lib/auth.ts                                                        | TypeScript         |         11 |          0 |          1 |         12 |
+| /Users/andrey/FOOD_CASE/frontend/next.config.ts                                                     | TypeScript         |         18 |          1 |          3 |         22 |
+| /Users/andrey/FOOD_CASE/frontend/package-lock.json                                                  | JSON               |      6,996 |          0 |          1 |      6,997 |
+| /Users/andrey/FOOD_CASE/frontend/package.json                                                       | JSON               |         30 |          0 |          1 |         31 |
+| /Users/andrey/FOOD_CASE/frontend/public/file.svg                                                    | XML                |          1 |          0 |          0 |          1 |
+| /Users/andrey/FOOD_CASE/frontend/public/globe.svg                                                   | XML                |          1 |          0 |          0 |          1 |
+| /Users/andrey/FOOD_CASE/frontend/public/next.svg                                                    | XML                |          1 |          0 |          0 |          1 |
+| /Users/andrey/FOOD_CASE/frontend/public/vercel.svg                                                  | XML                |          1 |          0 |          0 |          1 |
+| /Users/andrey/FOOD_CASE/frontend/public/window.svg                                                  | XML                |          1 |          0 |          0 |          1 |
+| /Users/andrey/FOOD_CASE/frontend/tsconfig.json                                                      | JSON with Comments |         34 |          0 |          1 |         35 |
+| Total                                                                                               |                    |      8,361 |        156 |        387 |      8,904 |
++-----------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+

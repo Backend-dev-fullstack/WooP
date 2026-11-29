@@ -115,7 +115,7 @@ export default function Home() {
 
                     {/* Кнопка */}
                     <button
-                        type="button"
+                        type="submit"
                         className="w-full rounded-lg bg-black py-3 font-black text-white uppercase transition duration-300 ease-out hover:bg-[#F5B942] hover:text-black"
                     >
                         {isLogin ? 'Войти' : 'Зарегистрироваться'}

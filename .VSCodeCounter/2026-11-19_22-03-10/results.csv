@@ -1,0 +1,61 @@
+"filename", "language", "Python", "Ini", "pip requirements", "JavaScript", "Markdown", "TypeScript", "JSON", "XML", "PostCSS", "TypeScript JSX", "JSON with Comments", "comment", "blank", "total"
+"/Users/andrey/FOOD_CASE/backend/alembic.ini", "Ini", 0, 123, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 150
+"/Users/andrey/FOOD_CASE/backend/alembic/env.py", "Python", 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 22, 93
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/27cae16df4b4_remove_column_name.py", "Python", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 8, 35
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/2e2b1fd6370f_add_column_to_restuarant_name_slug.py", "Python", 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 10, 59
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/30434af760f1_restaurant_add_lat_lon_is_visible.py", "Python", 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 8, 49
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/3e1cf50ed807_add_auth_column.py", "Python", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 8, 37
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/5833448d9b33_add_user_table.py", "Python", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 8, 37
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/84da28966cc6_update_restaurant.py", "Python", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 8, 39
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/98a875eb3fbb_add_rest_table.py", "Python", 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 8, 36
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/dee19132a0fc_add_rest_table.py", "Python", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 8, 41
+"/Users/andrey/FOOD_CASE/backend/app/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/database.py", "Python", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 15
+"/Users/andrey/FOOD_CASE/backend/app/dish/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/dish/model/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/dish/model/dish.py", "Python", 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 58
+"/Users/andrey/FOOD_CASE/backend/app/models.py", "Python", 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3
+"/Users/andrey/FOOD_CASE/backend/app/restaurant/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/restaurant/model/restaurant_model.py", "Python", 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 39
+"/Users/andrey/FOOD_CASE/backend/app/restaurant/router/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/restaurant/router/restaurant_router.py", "Python", 122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 151
+"/Users/andrey/FOOD_CASE/backend/app/restaurant/services/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/restaurant/services/slug.py", "Python", 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7
+"/Users/andrey/FOOD_CASE/backend/app/restaurant/shemas/restaurant_shema.py", "Python", 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 49
+"/Users/andrey/FOOD_CASE/backend/app/security/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/security/jwt_services.py", "Python", 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 32, 99
+"/Users/andrey/FOOD_CASE/backend/app/security/password_services.py", "Python", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 12
+"/Users/andrey/FOOD_CASE/backend/app/user/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/user/depends/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/user/depends/depends.py", "Python", 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 39
+"/Users/andrey/FOOD_CASE/backend/app/user/models/user_model.py", "Python", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 19
+"/Users/andrey/FOOD_CASE/backend/app/user/router/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/user/router/user_router.py", "Python", 111, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 29, 141
+"/Users/andrey/FOOD_CASE/backend/app/user/shemas/__init__.py", "Python", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/user/shemas/user_shema.py", "Python", 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 32
+"/Users/andrey/FOOD_CASE/backend/config.py", "Python", 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 13
+"/Users/andrey/FOOD_CASE/backend/main.py", "Python", 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 47
+"/Users/andrey/FOOD_CASE/backend/requirements.txt", "pip requirements", 0, 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 35
+"/Users/andrey/FOOD_CASE/backend/services/base_crud.py", "Python", 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 40
+"/Users/andrey/FOOD_CASE/frontend/.prettierrc.json", "JSON", 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 7
+"/Users/andrey/FOOD_CASE/frontend/AGENTS.md", "Markdown", 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 5, 10
+"/Users/andrey/FOOD_CASE/frontend/README.md", "Markdown", 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 14, 37
+"/Users/andrey/FOOD_CASE/frontend/api/axios.ts", "TypeScript", 0, 0, 0, 0, 0, 43, 0, 0, 0, 0, 0, 0, 7, 50
+"/Users/andrey/FOOD_CASE/frontend/app/auth/page.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 0, 0, 0, 0, 129, 0, 1, 10, 140
+"/Users/andrey/FOOD_CASE/frontend/app/globals.css", "PostCSS", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3, 4
+"/Users/andrey/FOOD_CASE/frontend/app/layout.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 0, 0, 4, 32
+"/Users/andrey/FOOD_CASE/frontend/app/me/page.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 5, 57
+"/Users/andrey/FOOD_CASE/frontend/app/page.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 2, 31
+"/Users/andrey/FOOD_CASE/frontend/context/AuthContex.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 6, 29
+"/Users/andrey/FOOD_CASE/frontend/eslint.config.mjs", "JavaScript", 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 2, 3, 19
+"/Users/andrey/FOOD_CASE/frontend/lib/auth.ts", "TypeScript", 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 1, 12
+"/Users/andrey/FOOD_CASE/frontend/next.config.ts", "TypeScript", 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 1, 3, 22
+"/Users/andrey/FOOD_CASE/frontend/package-lock.json", "JSON", 0, 0, 0, 0, 0, 0, 6996, 0, 0, 0, 0, 0, 1, 6997
+"/Users/andrey/FOOD_CASE/frontend/package.json", "JSON", 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 1, 31
+"/Users/andrey/FOOD_CASE/frontend/public/file.svg", "XML", 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1
+"/Users/andrey/FOOD_CASE/frontend/public/globe.svg", "XML", 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1
+"/Users/andrey/FOOD_CASE/frontend/public/next.svg", "XML", 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1
+"/Users/andrey/FOOD_CASE/frontend/public/vercel.svg", "XML", 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1
+"/Users/andrey/FOOD_CASE/frontend/public/window.svg", "XML", 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1
+"/Users/andrey/FOOD_CASE/frontend/tsconfig.json", "JSON with Comments", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 0, 1, 35
+"Total", "-", 758, 123, 34, 14, 26, 72, 7033, 5, 1, 261, 34, 156, 387, 8904

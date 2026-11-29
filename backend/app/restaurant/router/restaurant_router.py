@@ -5,9 +5,11 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.database import get_session
 from app.restaurant.model.restaurant_model import Restaurant
+from app.restaurant.router.restuarant_admin_routers import restaurant_admin
 from app.restaurant.services.slug import make_slug
 from app.restaurant.shemas.restaurant_shema import (
     RestaurantCreate,
@@ -18,6 +20,7 @@ from app.user.depends.depends import get_current_user
 from app.user.models.user_model import User
 
 restaurant = APIRouter(tags=["Restaurant"])
+restaurant.include_router(restaurant_admin)
 
 
 @restaurant.post(
@@ -36,7 +39,7 @@ async def create_restaurant(
     )
     result = await db.execute(stmt)
     restaurant = result.scalar()
-
+    user_id = user.id
     if restaurant is not None:
         raise HTTPException(status_code=409, detail="Restuarant is exsist")
     slug_ = make_slug(data.name)
@@ -45,7 +48,7 @@ async def create_restaurant(
     for i in range(2):
         current_slug = slug_ if i == 0 else alt_slug
         new_restuarant = Restaurant(
-            owner_id=user.id,
+            owner_id=user_id,
             name=data.name,
             description=data.description,
             phone_number=data.phone_number,
@@ -139,9 +142,9 @@ async def get_public_restaurant(
 ):
 
     result = await db.execute(
-        select(Restaurant).where(
-            Restaurant.is_visible.is_(True), Restaurant.slug == slug
-        )
+        select(Restaurant)
+        .where(Restaurant.is_visible.is_(True), Restaurant.slug == slug)
+        .options(selectinload(Restaurant.dishes))
     )
     restaurant = result.scalar_one_or_none()
 

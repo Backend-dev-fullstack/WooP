@@ -1,0 +1,15 @@
+"filename", "language", "Python", "comment", "blank", "total"
+"/Users/andrey/FOOD_CASE/backend/alembic/versions/3a343879c639_add_dishes_categories_variants_and_admin.py", "Python", 71, 14, 8, 93
+"/Users/andrey/FOOD_CASE/backend/app/dish/routers/__init__.py", "Python", 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/dish/routers/dish_router.py", "Python", 54, 0, 13, 67
+"/Users/andrey/FOOD_CASE/backend/app/dish/schemas/__init__.py", "Python", 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/dish/schemas/dish_schemas.py", "Python", 41, 0, 13, 54
+"/Users/andrey/FOOD_CASE/backend/app/restaurant/router/restaurant_router.py", "Python", 1, 0, -1, 0
+"/Users/andrey/FOOD_CASE/backend/app/user/admin/__init__.py", "Python", 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/user/admin/routers/__init__.py", "Python", 0, 0, 1, 1
+"/Users/andrey/FOOD_CASE/backend/app/user/admin/routers/admin_routers.py", "Python", 7, 0, 3, 10
+"/Users/andrey/FOOD_CASE/backend/app/user/admin/routers/ctegory_routers.py", "Python", 11, 0, 9, 20
+"/Users/andrey/FOOD_CASE/backend/app/user/depends/depends.py", "Python", 12, 0, 7, 19
+"/Users/andrey/FOOD_CASE/backend/app/user/models/user_model.py", "Python", 1, 0, -1, 0
+"/Users/andrey/FOOD_CASE/backend/main.py", "Python", 3, 0, 0, 3
+"Total", "-", 201, 14, 55, 270

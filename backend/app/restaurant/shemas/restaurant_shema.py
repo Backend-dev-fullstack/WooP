@@ -32,6 +32,9 @@ class UpdateRestuarant(BaseModel):
         Annotated[str, BeforeValidator(clean_name), Field(min_length=3, max_length=100)]
         | None
     ) = None
+    logo_url: str | None = None
+    image_url: str | None = None
+
     description: str | None = None
     phone_number: str | None = None
 
@@ -44,5 +47,13 @@ class RestaurantResponse(BaseModel):
     slug: str
     description: str | None
     phone_number: str | None
-
+    image_url: str | None
     created_at: datetime
+    image_url: str | None
+
+
+class RestaurantShortREsponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    slug: str

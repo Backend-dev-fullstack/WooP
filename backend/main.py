@@ -1,7 +1,10 @@
 from contextlib import asynccontextmanager
 
+import app.models
 from app.database import engine
+from app.dish.routers.dish_router import dish
 from app.restaurant.router.restaurant_router import restaurant
+from app.user.admin.routers.admin_routers import admin
 from app.user.router.user_router import user
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,7 +22,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-origins = ["http://localhost:3000"]
+origins = ["http://localhost:3000", "http://192.168.3.103:3000"]
 
 app.add_middleware(
     CORSMiddleware,
@@ -31,6 +34,8 @@ app.add_middleware(
 
 app.include_router(user)
 app.include_router(restaurant)
+app.include_router(dish)
+app.include_router(admin)
 
 
 @app.get("/info")

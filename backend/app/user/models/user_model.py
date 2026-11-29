@@ -14,5 +14,5 @@ class User(Base):
         String(50), nullable=False, unique=True, index=True
     )
     hash_password: Mapped[str] = mapped_column(String(225), nullable=False)
-
+    is_admin: Mapped[bool] = mapped_column(server_default="false")
     restaurants: Mapped[List["Restaurant"]] = relationship(back_populates="owner")
