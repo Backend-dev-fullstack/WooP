@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import contains_eager, selectinload
@@ -62,6 +62,7 @@ async def get_dishes(
     db: Annotated[AsyncSession, Depends(get_session)],
     limit: Annotated[int, Query(ge=1, le=50)] = 10,
     offset: Annotated[int, Query(ge=0)] = 0,
+    restaurant_id: int | None = None,
 ):
 
     stmt = (
@@ -80,6 +81,8 @@ async def get_dishes(
         .limit(limit)
         .offset(offset)
     )
+    if restaurant_id is not None:
+        stmt = stmt.where(Dish.restaurant_id == restaurant_id)
     result = await db.execute(stmt)
     dishes = result.scalars().all()
     return dishes
@@ -118,6 +121,10 @@ async def get_dish(db: Annotated[AsyncSession, Depends(get_session)], id: int):
     )
     result = await db.execute(stmt)
     dishes = result.scalar_one_or_none()
+
+    if dishes is None:
+        raise HTTPException(status_code=404, detail="Блюдо не найдено")
+
     return dishes
 
 
