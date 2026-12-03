@@ -141,3 +141,35 @@ async def update_dish(
 
     await db.commit()
     return dish
+
+
+@dish.get("/me/dishes/restaurant{restaurant_id}", response_model=list[DishResponse])
+async def get_me_dishes(
+    db: Annotated[AsyncSession, Depends(get_session)],
+    user: Annotated[User, Depends(get_current_user)],
+    restautant: Annotated[Restaurant, Depends(check_owner_restuarant)],
+    is_active: bool | None = None,
+):
+
+    if is_active:
+        stmt = (
+            select(Dish)
+            .options(selectinload(Dish.dish_variants))
+            .where(Restaurant.id == restautant.id, Dish.is_active.is_(True))
+        )
+        result = await db.execute(stmt)
+        dishes = result.scalars().all()
+
+        if not dishes:
+            return []
+        return dishes
+
+    result = await db.execute(
+        select(Dish)
+        .options(selectinload(Dish.dish_variants))
+        .where(Restaurant.id == restautant.id)
+    )
+    dishes = result.scalars().all()
+    if not dishes:
+        return []
+    return dishes

@@ -5,6 +5,9 @@ import FoodCard from '@/components/FoodCard';
 import { public_api } from '@/api/axios';
 import { cashedDish } from '@/lib/dish_cashe';
 import type { DishPublic } from '@/types/dish_type';
+import RestaurantCard from '@/components/RestaurantCard';
+import { MyGrid } from '@/components/Grid';
+import type { Restaurant } from '@/types/restaurant';
 
 interface Category {
     id: number;
@@ -19,7 +22,7 @@ export default function Catalog() {
 
     const [categories, setCategories] = useState<Category[]>([]);
     const [dishes, setDishes] = useState<DishPublic[]>([]);
-
+    const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
     useEffect(() => {
         const loadCatalog = async () => {
             try {
@@ -44,6 +47,20 @@ export default function Catalog() {
         };
 
         loadCatalog();
+    }, []);
+    useEffect(() => {
+        const fetchRestaurants = async () => {
+            try {
+                const response =
+                    await public_api.get<Restaurant[]>('/restaurants');
+
+                setRestaurants(response.data);
+            } catch (error) {
+                console.error('Ошибка загрузки ресторанов:', error);
+            }
+        };
+
+        fetchRestaurants();
     }, []);
 
     const filteredDishes =
@@ -146,34 +163,11 @@ export default function Catalog() {
                     </h2>
 
                     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
-                        {/* Временные карточки ресторанов */}
-                        {[1, 2, 3, 4].map((id) => (
-                            <article
-                                key={id}
-                                className="min-w-0 rounded-2xl border border-[#DEDFD8] bg-white p-1.5"
-                            >
-                                <div className="aspect-[3/4] w-full rounded-xl bg-[#EEEFE9]" />
-
-                                <div className="space-y-2 p-3">
-                                    <p className="text-xs text-[#81847B]">
-                                        Заведение
-                                    </p>
-
-                                    <h3 className="font-semibold text-[#252822]">
-                                        Ресторан {id}
-                                    </h3>
-
-                                    <div className="flex items-center justify-between border-t border-[#DEDFD8] pt-3">
-                                        <span className="text-sm text-[#81847B]">
-                                            Смотреть меню
-                                        </span>
-
-                                        <span className="text-xl text-[#252822]">
-                                            ↗
-                                        </span>
-                                    </div>
-                                </div>
-                            </article>
+                        {restaurants.map((restaurant) => (
+                            <RestaurantCard
+                                key={restaurant.id}
+                                restaurant={restaurant}
+                            />
                         ))}
                     </div>
                 </>

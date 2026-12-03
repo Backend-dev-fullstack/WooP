@@ -4,12 +4,16 @@ import { useEffect, useState, useContext } from 'react';
 import { useRouter } from 'next/navigation';
 import { AuthContext } from '@/context/AuthContex';
 import { instance } from '@/api/axios';
+import { Restaurant } from '@/types/restaurant';
 import axios from 'axios';
+import { OwnerRestaurantCard } from '@/components/OwnerRestaurantCard';
 const MePage = () => {
     const [email, setEmail] = useState('');
     const [isadmin, setAdmin] = useState('');
+    const [restaurant, setRestaurants] = useState<Restaurant[]>([]);
     const ctx = useContext(AuthContext);
     const router = useRouter();
+    const [loading, setLoading] = useState(true);
     console.log(ctx?.token);
     const refresh = async (): Promise<string> => {
         const request_ = await axios.post(
@@ -35,6 +39,22 @@ const MePage = () => {
             }
         };
         init();
+    }, []);
+    useEffect(() => {
+        const fetchRestaurants = async () => {
+            try {
+                const response =
+                    await instance.get<Restaurant[]>('/me/restaurants');
+
+                setRestaurants(response.data);
+            } catch (error) {
+                console.error('Ошибка загрузки ресторанов:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchRestaurants();
     }, []);
     return (
         <main className="min-h-screen w-full bg-[#F8F6EF] px-4 py-6">
@@ -85,27 +105,27 @@ const MePage = () => {
                 </section>
 
                 {/* Рестораны */}
-                <section>
+                <section className="w-full">
                     <h2 className="mb-4 text-2xl font-semibold tracking-tight text-[#252822]">
                         Мои рестораны
                     </h2>
 
-                    <button
-                        type="button"
-                        className="flex w-full flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-[#C8CBC2] bg-white px-4 py-8 transition-colors hover:bg-[#EEEFE9]"
-                    >
-                        <span className="flex size-12 items-center justify-center rounded-full bg-[#EEEFE9] text-2xl text-[#252822]">
-                            +
-                        </span>
+                    <div className="flex w-full flex-col gap-3">
+                        {restaurant.map((restaurant) => (
+                            <OwnerRestaurantCard
+                                key={restaurant.id}
+                                restaurant={restaurant}
+                                href={`/me/restaurants/${restaurant.id}`}
+                            />
+                        ))}
 
-                        <span className="font-medium text-[#252822]">
+                        <button
+                            type="button"
+                            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[#C8CBC2] bg-white px-4 py-4 text-sm font-medium text-[#252822] transition-colors hover:bg-[#EEEFE9]"
+                        >
                             Добавить ресторан
-                        </span>
-
-                        <span className="text-center text-xs text-[#81847B]">
-                            Создайте страницу своего заведения
-                        </span>
-                    </button>
+                        </button>
+                    </div>
                 </section>
 
                 {/* Выход */}

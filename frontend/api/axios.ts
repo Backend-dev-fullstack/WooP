@@ -11,11 +11,11 @@ export const setTokenToUI = (fn: (t: string | null) => void) => {
 };
 
 export const instance = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000',
+    baseURL: process.env.NEXT_PUBLIC_API_URL,
     withCredentials: true,
 });
 export const public_api = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000',
+    baseURL: process.env.NEXT_PUBLIC_API_URL,
 });
 
 instance.interceptors.request.use((config) => {

@@ -50,6 +50,7 @@ class RestaurantResponse(BaseModel):
     image_url: str | None
     created_at: datetime
     image_url: str | None
+    is_visible: bool
 
 
 class RestaurantShortREsponse(BaseModel):

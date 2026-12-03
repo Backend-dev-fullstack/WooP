@@ -1,7 +1,9 @@
 import type { Restaurant } from '@/types/restaurant';
 import { Oswald, Inter } from 'next/font/google';
+import { ReactNode } from 'react';
 interface FullRestaurantCardProps {
     restaurant: Restaurant;
+    action?: ReactNode;
 }
 
 const oswald = Oswald({
@@ -11,6 +13,7 @@ const oswald = Oswald({
 
 export default function FullRestaurantCard({
     restaurant,
+    action,
 }: FullRestaurantCardProps) {
     return (
         <article className="mx-auto w-full max-w-5xl rounded-3xl border border-[#DEDFD8] bg-white p-3">
@@ -81,13 +84,14 @@ export default function FullRestaurantCard({
                         {restaurant.phone_number || 'Не указаны'}
                     </p>
                 </div>
-
-                <a
-                    href="#menu"
-                    className="flex items-center justify-center rounded-2xl bg-[#252822] p-4 text-center font-medium text-white transition-colors hover:bg-zinc-700"
-                >
-                    Что поесть? ↓
-                </a>
+                {action ?? (
+                    <a
+                        href="#menu"
+                        className="flex items-center justify-center rounded-2xl bg-[#252822] p-4 text-center font-medium text-white transition-colors hover:bg-zinc-700"
+                    >
+                        Что поесть? ↓
+                    </a>
+                )}
             </div>
         </article>
     );

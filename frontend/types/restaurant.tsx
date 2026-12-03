@@ -13,4 +13,5 @@ export interface Restaurant {
     created_at: string;
     logo_url: string | null;
     image_url: string | null;
+    is_visible: boolean;
 }
