@@ -20,7 +20,7 @@ export default function Home() {
                 </p>
             </div>
             <Link
-                href="/auth"
+                href="/catalog"
                 className="mb-10 rounded-full p-4 font-bold transition duration-800 ease-in-out select-none hover:rounded-full hover:bg-black hover:p-4 hover:px-12 hover:text-white"
             >
                 Начать
