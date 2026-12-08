@@ -68,7 +68,7 @@ export const OwnerRestaurantCard = ({ restaurant, href }: Props) => {
                     href={`/me/restaurant/${restaurant.id}`}
                     className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#252621] px-2 py-3 text-xs font-medium text-white transition-colors hover:bg-[#3D3F37] sm:text-sm"
                 >
-                    Управлять
+                    Посмотреть блюда
                 </Link>
             </div>
         </article>

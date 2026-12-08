@@ -1,0 +1,90 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: woop
+      POSTGRES_PASSWORD: demo_password
+      POSTGRES_DB: woop
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U woop -d woop"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: woop-backend:latest
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://woop:demo_password@db:5432/woop
+      SECRET_KEY: woop-local-demo-secret-not-for-production
+      ALGORITHM: HS256
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             exec uvicorn main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/info', timeout=3).close()",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+
+  seed:
+    image: postgres:17
+    environment:
+      PGHOST: db
+      PGUSER: woop
+      PGPASSWORD: demo_password
+      PGDATABASE: woop
+    volumes:
+      - ./seed.sql:/seed.sql:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        empty=$$(psql -X -v ON_ERROR_STOP=1 -Atc "
+          SELECT NOT EXISTS (SELECT 1 FROM public.users)
+             AND NOT EXISTS (SELECT 1 FROM public.restaurants)
+             AND NOT EXISTS (SELECT 1 FROM public.dishes)
+             AND NOT EXISTS (SELECT 1 FROM public.dish_categories)
+             AND NOT EXISTS (SELECT 1 FROM public.dish_variants);
+        ")
+
+        if [ "$$empty" = "t" ]; then
+          echo "Loading demo data..."
+          psql -X -v ON_ERROR_STOP=1 --single-transaction -f /seed.sql
+          echo "Demo data loaded."
+        else
+          echo "Database already contains data. Skipping seed."
+        fi
+    restart: "no"
+
+  frontend:
+    build: ./frontend
+    image: woop-frontend:latest
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      API_INTERNAL_URL: http://backend:8000
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:

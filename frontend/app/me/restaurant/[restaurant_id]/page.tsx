@@ -53,18 +53,23 @@ function MeRestaurantPage() {
                 action={
                     <Link
                         href={`/me/restaurant/${restaurant.id}/edit`}
-                        className="flex items-center justify-center rounded-2xl bg-[#252822] p-4 text-center font-medium text-white"
+                        className="flex hidden items-center justify-center rounded-2xl bg-[#252822] p-4 text-center font-medium text-white"
                     >
                         Редактировать
                     </Link>
                 }
             />
-            <h2>Блюда ресторана</h2>
-            <MyGrid>
-                {dishes.map((dish) => (
-                    <FoodCard key={dish.id} dish={dish} mode="restaurant" />
-                ))}
-            </MyGrid>
+            <section className="mt-10 flex flex-col gap-5">
+                <h2 className="pb-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+                    Блюда ресторана
+                </h2>
+
+                <MyGrid>
+                    {dishes.map((dish) => (
+                        <FoodCard key={dish.id} dish={dish} mode="restaurant" />
+                    ))}
+                </MyGrid>
+            </section>
         </main>
     );
 }

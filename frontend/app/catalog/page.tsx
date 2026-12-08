@@ -8,7 +8,7 @@ import type { DishPublic } from '@/types/dish_type';
 import RestaurantCard from '@/components/RestaurantCard';
 import { MyGrid } from '@/components/Grid';
 import type { Restaurant } from '@/types/restaurant';
-
+import { InfiniteScrollTrigger } from '@/components/utilities/InfiniteScrollTrigger';
 interface Category {
     id: number;
     parent_id: number | null;
@@ -33,7 +33,7 @@ export default function Catalog() {
                 setCategories(response.data);
 
                 const dish_response = await public_api.get<DishPublic[]>(
-                    '/dishes/public?limit=10&offset=0'
+                    '/dishes/public?limit=30&offset=0'
                 );
 
                 dish_response.data.forEach((d) => {
@@ -152,6 +152,10 @@ export default function Catalog() {
                             />
                         ))}
                     </div>
+                    <InfiniteScrollTrigger
+                        onIntersect={() => console.log('hello')}
+                        disabled={false}
+                    />
                 </>
             )}
 

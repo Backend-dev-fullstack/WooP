@@ -1,6 +1,15 @@
 import axios from 'axios';
 import { error } from 'console';
 import { refresh } from '@/lib/auth';
+
+let apiUrl;
+
+if (typeof window === 'undefined') {
+    apiUrl = process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL;
+} else {
+    apiUrl = process.env.NEXT_PUBLIC_API_URL;
+}
+
 let token: string | null = null;
 export const setAccessToken = (t: string | null) => {
     token = t;
@@ -11,11 +20,11 @@ export const setTokenToUI = (fn: (t: string | null) => void) => {
 };
 
 export const instance = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL,
+    baseURL: apiUrl,
     withCredentials: true,
 });
 export const public_api = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL,
+    baseURL: apiUrl,
 });
 
 instance.interceptors.request.use((config) => {

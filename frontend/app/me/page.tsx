@@ -121,7 +121,7 @@ const MePage = () => {
 
                         <button
                             type="button"
-                            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[#C8CBC2] bg-white px-4 py-4 text-sm font-medium text-[#252822] transition-colors hover:bg-[#EEEFE9]"
+                            className="flex hidden w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-[#C8CBC2] bg-white px-4 py-4 text-sm font-medium text-[#252822] transition-colors hover:bg-[#EEEFE9]"
                         >
                             Добавить ресторан
                         </button>
@@ -131,7 +131,7 @@ const MePage = () => {
                 {/* Выход */}
                 <button
                     type="button"
-                    className="w-full rounded-2xl border border-[#DEDFD8] p-4 text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
+                    className="hidden w-full rounded-2xl border border-[#DEDFD8] p-4 text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
                 >
                     Выйти из аккаунта
                 </button>
