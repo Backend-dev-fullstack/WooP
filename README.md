@@ -66,15 +66,24 @@ WooP — fullstack-веб-приложение, объединяющее рес�
 
 ## Архитектура приложения
 
+
 ```mermaid
-flowchart LR
-    Client[Browser] <--> Frontend[Next.js]
-    Client <--> Backend[FastAPI]
-    Frontend <--> Backend
-    Backend <--> DB[(PostgreSQL)]
-    Alembic --> DB
-    Seed[Demo data] --> DB
+flowchart TD
+    Browser[Browser]
+
+    subgraph Docker Compose
+        Frontend[Next.js]
+        Backend[FastAPI]
+        DB[(PostgreSQL)]
+
+        Frontend <-->|REST API| Backend
+        Backend <-->|SQLAlchemy| DB
+    end
+
+    Browser <--> Frontend
+    Browser <-->|REST API| Backend
 ```
+
 
 Backend отвечает за бизнес-логику, авторизацию, проверку прав доступа и взаимодействие с базой данных.
 
